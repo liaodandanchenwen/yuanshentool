@@ -16,15 +16,49 @@ const navItems: { id: Section; label: string; icon: string }[] = [
   { id: "abyss", label: "深渊配队", icon: "🏆" },
 ]
 
+// 广告位配置
+const adSlots: Record<string, string> = {
+  "顶部横幅": "8326139191",
+  "内容中部": "9424203684",
+  "攻略下方": "3260296186",
+  "底部横幅": "3068724494",
+  "侧边栏": "6821485830",
+  "侧边栏2": "3335483656",
+}
+
 function AdBanner({ className, position }: { className?: string; position: string }) {
+  const slotId = adSlots[position];
+  const [adLoaded, setAdLoaded] = useState(false);
+  
+  useEffect(() => {
+    try {
+      // @ts-expect-error adsbygoogle is loaded from external script
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      // 检查广告是否加载成功
+      const timer = setTimeout(() => {
+        setAdLoaded(true);
+      }, 1500);
+      return () => clearTimeout(timer);
+    } catch {
+      // AdSense not loaded yet
+    }
+  }, [position]);
+
   return (
-    <div 
-      className={cn(
-        "rounded-lg border border-dashed border-border/50 bg-secondary/30 flex items-center justify-center text-muted-foreground text-sm",
-        className
-      )}
-    >
-      <span className="opacity-60">广告位 - {position}</span>
+    <div className={cn("overflow-hidden relative min-h-[90px] rounded-lg border border-dashed border-amber-500/30 bg-amber-500/5", className)}>
+      {/* 占位符文字 */}
+      <div className="absolute inset-0 flex items-center justify-center text-amber-600/60 text-sm pointer-events-none">
+        <span>广告 - {position}</span>
+      </div>
+      {/* 真实广告 - 加载后会覆盖占位符 */}
+      <ins
+        className="adsbygoogle relative z-10"
+        style={{ display: "block", minHeight: "90px" }}
+        data-ad-client="ca-pub-6883887889648508"
+        data-ad-slot={slotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </div>
   )
 }
