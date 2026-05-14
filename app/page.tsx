@@ -16,14 +16,14 @@ const navItems: { id: Section; label: string; icon: string }[] = [
   { id: "abyss", label: "深渊配队", icon: "🏆" },
 ]
 
-// 广告位配置 - 只有顶部横幅有真实广告代码
+// 广告位配置
 const adSlots: Record<string, string | null> = {
   "顶部横幅": "8326139191",
   "内容中部": null, // 等待广告单元 ID
   "攻略下方": null, // 等待广告单元 ID
   "底部横幅": null, // 等待广告单元 ID
-  "侧边栏": null,   // 等待广告单元 ID
-  "侧边栏2": null,  // 等待广告单元 ID
+  "侧边栏": "6821485830",
+  "侧边栏2": "3335483656",
 }
 
 function AdBanner({ className, position }: { className?: string; position: string }) {
