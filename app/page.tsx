@@ -28,21 +28,32 @@ const adSlots: Record<string, string> = {
 
 function AdBanner({ className, position }: { className?: string; position: string }) {
   const slotId = adSlots[position];
+  const [adLoaded, setAdLoaded] = useState(false);
   
   useEffect(() => {
     try {
       // @ts-expect-error adsbygoogle is loaded from external script
       (window.adsbygoogle = window.adsbygoogle || []).push({});
+      // 检查广告是否加载成功
+      const timer = setTimeout(() => {
+        setAdLoaded(true);
+      }, 1500);
+      return () => clearTimeout(timer);
     } catch {
       // AdSense not loaded yet
     }
   }, [position]);
 
   return (
-    <div className={cn("overflow-hidden", className)}>
+    <div className={cn("overflow-hidden relative", className)}>
+      {/* 占位符背景 - 在广告未加载时显示 */}
+      <div className="absolute inset-0 rounded-lg border border-dashed border-amber-500/30 bg-amber-500/5 flex items-center justify-center text-amber-600/50 text-sm pointer-events-none">
+        <span>广告 - {position}</span>
+      </div>
+      {/* 真实广告 */}
       <ins
-        className="adsbygoogle"
-        style={{ display: "block" }}
+        className="adsbygoogle relative z-10"
+        style={{ display: "block", minHeight: "90px" }}
         data-ad-client="ca-pub-6883887889648508"
         data-ad-slot={slotId}
         data-ad-format="auto"
