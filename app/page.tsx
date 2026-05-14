@@ -16,27 +16,43 @@ const navItems: { id: Section; label: string; icon: string }[] = [
   { id: "abyss", label: "深渊配队", icon: "🏆" },
 ]
 
-// 广告位配置
-const adSlots: Record<string, string> = {
+// 广告位配置 - 只有顶部横幅有真实广告代码
+const adSlots: Record<string, string | null> = {
   "顶部横幅": "8326139191",
-  "内容中部": "8326139191", // 替换为实际的广告单元 ID
-  "攻略下方": "8326139191", // 替换为实际的广告单元 ID
-  "底部横幅": "8326139191", // 替换为实际的广告单元 ID
-  "侧边栏": "8326139191",   // 替换为实际的广告单元 ID
-  "侧边栏2": "8326139191",  // 替换为实际的广告单元 ID
+  "内容中部": null, // 等待广告单元 ID
+  "攻略下方": null, // 等待广告单元 ID
+  "底部横幅": null, // 等待广告单元 ID
+  "侧边栏": null,   // 等待广告单元 ID
+  "侧边栏2": null,  // 等待广告单元 ID
 }
 
 function AdBanner({ className, position }: { className?: string; position: string }) {
+  const slotId = adSlots[position];
+  
   useEffect(() => {
-    try {
-      // @ts-expect-error adsbygoogle is loaded from external script
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // AdSense not loaded yet
+    if (slotId) {
+      try {
+        // @ts-expect-error adsbygoogle is loaded from external script
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {
+        // AdSense not loaded yet
+      }
     }
-  }, []);
+  }, [slotId]);
 
-  const slotId = adSlots[position] || "8326139191";
+  // 如果没有广告单元 ID，显示占位符
+  if (!slotId) {
+    return (
+      <div 
+        className={cn(
+          "rounded-lg border border-dashed border-border/50 bg-secondary/30 flex items-center justify-center text-muted-foreground text-sm",
+          className
+        )}
+      >
+        <span className="opacity-60">广告位 - {position}</span>
+      </div>
+    )
+  }
 
   return (
     <div className={cn("overflow-hidden", className)}>
