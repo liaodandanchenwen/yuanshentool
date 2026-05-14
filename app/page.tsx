@@ -45,12 +45,12 @@ function AdBanner({ className, position }: { className?: string; position: strin
   }, [position]);
 
   return (
-    <div className={cn("overflow-hidden relative", className)}>
-      {/* 占位符背景 - 在广告未加载时显示 */}
-      <div className="absolute inset-0 rounded-lg border border-dashed border-amber-500/30 bg-amber-500/5 flex items-center justify-center text-amber-600/50 text-sm pointer-events-none">
+    <div className={cn("overflow-hidden relative min-h-[90px] rounded-lg border border-dashed border-amber-500/30 bg-amber-500/5", className)}>
+      {/* 占位符文字 */}
+      <div className="absolute inset-0 flex items-center justify-center text-amber-600/60 text-sm pointer-events-none">
         <span>广告 - {position}</span>
       </div>
-      {/* 真实广告 */}
+      {/* 真实广告 - 加载后会覆盖占位符 */}
       <ins
         className="adsbygoogle relative z-10"
         style={{ display: "block", minHeight: "90px" }}
