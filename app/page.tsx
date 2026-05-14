@@ -16,15 +16,38 @@ const navItems: { id: Section; label: string; icon: string }[] = [
   { id: "abyss", label: "深渊配队", icon: "🏆" },
 ]
 
+// 广告位配置
+const adSlots: Record<string, string> = {
+  "顶部横幅": "8326139191",
+  "内容中部": "8326139191", // 替换为实际的广告单元 ID
+  "攻略下方": "8326139191", // 替换为实际的广告单元 ID
+  "底部横幅": "8326139191", // 替换为实际的广告单元 ID
+  "侧边栏": "8326139191",   // 替换为实际的广告单元 ID
+  "侧边栏2": "8326139191",  // 替换为实际的广告单元 ID
+}
+
 function AdBanner({ className, position }: { className?: string; position: string }) {
+  useEffect(() => {
+    try {
+      // @ts-expect-error adsbygoogle is loaded from external script
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {
+      // AdSense not loaded yet
+    }
+  }, []);
+
+  const slotId = adSlots[position] || "8326139191";
+
   return (
-    <div 
-      className={cn(
-        "rounded-lg border border-dashed border-border/50 bg-secondary/30 flex items-center justify-center text-muted-foreground text-sm",
-        className
-      )}
-    >
-      <span className="opacity-60">广告位 - {position}</span>
+    <div className={cn("overflow-hidden", className)}>
+      <ins
+        className="adsbygoogle"
+        style={{ display: "block" }}
+        data-ad-client="ca-pub-6883887889648508"
+        data-ad-slot={slotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
     </div>
   )
 }
