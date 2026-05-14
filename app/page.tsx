@@ -17,11 +17,11 @@ const navItems: { id: Section; label: string; icon: string }[] = [
 ]
 
 // 广告位配置
-const adSlots: Record<string, string | null> = {
+const adSlots: Record<string, string> = {
   "顶部横幅": "8326139191",
-  "内容中部": null, // 等待广告单元 ID
-  "攻略下方": null, // 等待广告单元 ID
-  "底部横幅": null, // 等待广告单元 ID
+  "内容中部": "9424203684",
+  "攻略下方": "3260296186",
+  "底部横幅": "3068724494",
   "侧边栏": "6821485830",
   "侧边栏2": "3335483656",
 }
@@ -30,29 +30,13 @@ function AdBanner({ className, position }: { className?: string; position: strin
   const slotId = adSlots[position];
   
   useEffect(() => {
-    if (slotId) {
-      try {
-        // @ts-expect-error adsbygoogle is loaded from external script
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch {
-        // AdSense not loaded yet
-      }
+    try {
+      // @ts-expect-error adsbygoogle is loaded from external script
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch {
+      // AdSense not loaded yet
     }
-  }, [slotId]);
-
-  // 如果没有广告单元 ID，显示占位符
-  if (!slotId) {
-    return (
-      <div 
-        className={cn(
-          "rounded-lg border border-dashed border-border/50 bg-secondary/30 flex items-center justify-center text-muted-foreground text-sm",
-          className
-        )}
-      >
-        <span className="opacity-60">广告位 - {position}</span>
-      </div>
-    )
-  }
+  }, [position]);
 
   return (
     <div className={cn("overflow-hidden", className)}>
