@@ -36,6 +36,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN" className="bg-background scroll-smooth">
+      <head>
+        {/* Google Site Verification */}
+        <meta name="google-site-verification" content="VxiBaltuYgqGKHIWen1-jl8t4aR2e9-m0NbQ-LbUXOg" />
+        {/* Google AdSense Script */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8326139191"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

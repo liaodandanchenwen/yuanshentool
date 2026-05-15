@@ -5,6 +5,7 @@ import { GachaCalculator } from "@/components/gacha-calculator"
 import { CharacterCalculator } from "@/components/character-calculator"
 import { NatlanGuide } from "@/components/natlan-guide"
 import { AbyssTeams } from "@/components/abyss-teams"
+import { AdSenseAd } from "@/components/adsense-ad"
 import { cn } from "@/lib/utils"
 
 type Section = "gacha" | "character" | "natlan" | "abyss"
@@ -16,18 +17,6 @@ const navItems: { id: Section; label: string; icon: string }[] = [
   { id: "abyss", label: "深渊配队", icon: "🏆" },
 ]
 
-function AdBanner({ className, position }: { className?: string; position: string }) {
-  return (
-    <div 
-      className={cn(
-        "rounded-lg border border-dashed border-border/50 bg-secondary/30 flex items-center justify-center text-muted-foreground text-sm",
-        className
-      )}
-    >
-      <span className="opacity-60">广告位 - {position}</span>
-    </div>
-  )
-}
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<Section>("gacha")
@@ -145,7 +134,14 @@ export default function Home() {
           {/* 左侧内容 */}
           <div className="space-y-8">
             {/* 顶部广告 */}
-            <AdBanner className="h-20" position="顶部横幅" />
+            <div className="h-20">
+              <AdSenseAd
+                adUnitId="8326139191"
+                adSlot="8326139191"
+                format="horizontal"
+                responsive={true}
+              />
+            </div>
 
             {/* 抽卡计算器 */}
             <section id="gacha">
@@ -153,7 +149,14 @@ export default function Home() {
             </section>
 
             {/* 中间广告 */}
-            <AdBanner className="h-24" position="内容中部" />
+            <div className="h-24">
+              <AdSenseAd
+                adUnitId="9424203684"
+                adSlot="9424203684"
+                format="horizontal"
+                responsive={true}
+              />
+            </div>
 
             {/* 角色养成计算器 */}
             <section id="character">
@@ -166,7 +169,14 @@ export default function Home() {
             </section>
 
             {/* 中间广告 */}
-            <AdBanner className="h-24" position="攻略下方" />
+            <div className="h-24">
+              <AdSenseAd
+                adUnitId="3260296186"
+                adSlot="3260296186"
+                format="horizontal"
+                responsive={true}
+              />
+            </div>
 
             {/* 深渊配队 */}
             <section id="abyss">
@@ -174,7 +184,14 @@ export default function Home() {
             </section>
 
             {/* 底部广告 */}
-            <AdBanner className="h-20" position="底部横幅" />
+            <div className="h-20">
+              <AdSenseAd
+                adUnitId="3068724494"
+                adSlot="3068724494"
+                format="horizontal"
+                responsive={true}
+              />
+            </div>
           </div>
 
           {/* 右侧边栏 - 仅桌面端显示 */}
@@ -182,7 +199,14 @@ export default function Home() {
             {/* 固定侧边栏 */}
             <div className="sticky top-24 space-y-4">
               {/* 侧边广告 */}
-              <AdBanner className="h-64" position="侧边栏" />
+              <div className="h-64">
+                <AdSenseAd
+                  adUnitId="6821485830"
+                  adSlot="6821485830"
+                  format="vertical"
+                  responsive={true}
+                />
+              </div>
 
               {/* 快捷导航 */}
               <div className="rounded-lg border border-border/50 bg-card p-4">
@@ -207,7 +231,14 @@ export default function Home() {
               </div>
 
               {/* 侧边广告2 */}
-              <AdBanner className="h-48" position="侧边栏2" />
+              <div className="h-48">
+                <AdSenseAd
+                  adUnitId="3335483656"
+                  adSlot="3335483656"
+                  format="vertical"
+                  responsive={true}
+                />
+              </div>
 
               {/* 工具说明 */}
               <div className="rounded-lg border border-border/50 bg-card p-4">
